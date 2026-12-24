@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leafy Nook — Online Indoor Plant Shop</title>
+  <meta name="description" content="Bring calm, easy-care indoor plants and handcrafted pots into your home with Leafy Nook.">
+
+  <!-- Google Fonts: Berkshire Swash for logo, Playfair Display for headings, Poppins for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#plants" class="skip-link">Skip to plants</a>
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <!-- Brand Logo -->
+      <a href="#hero" class="logo" aria-label="Leafy Nook home">
+        <svg class="logo-icon" viewBox="0 0 60 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Curly vine stem (light sage so it pops on dark green) -->
+          <path d="M32 62 C21 55, 16 42, 18 30 C20 18, 33 10, 44 13 C52 15, 53 24, 46 26 C41 27, 38 22, 42 19" stroke="#DCE5D4" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Primary leaves (soft cream-sage) -->
+          <path d="M29 17 C21 12, 20 5, 25 2 C31 5, 33 12, 29 17 Z" fill="#DCE5D4"/>
+          <path d="M18 32 C10 31, 4 27, 4 22 C10 21, 16 25, 18 32 Z" fill="#DCE5D4"/>
+          <path d="M19 49 C11 51, 5 49, 3 44 C9 41, 16 43, 19 49 Z" fill="#DCE5D4"/>
+          <!-- Secondary leaves (fresh sage green) -->
+          <path d="M19 33 C25 27, 31 27, 36 30 C32 36, 25 38, 19 33 Z" fill="#8FB387"/>
+          <path d="M21 50 C22 42, 27 37, 33 36 C33 43, 28 49, 21 50 Z" fill="#8FB387"/>
+          <!-- Warm terracotta blossom at the base -->
+          <g transform="translate(34, 63)">
+            <circle cx="0" cy="-4.2" r="2.8" fill="#E0855E"/>
+            <circle cx="4" cy="-1.3" r="2.8" fill="#E0855E"/>
+            <circle cx="2.5" cy="3.4" r="2.8" fill="#E0855E"/>
+            <circle cx="-2.5" cy="3.4" r="2.8" fill="#E0855E"/>
+            <circle cx="-4" cy="-1.3" r="2.8" fill="#E0855E"/>
+            <circle cx="0" cy="0" r="1.5" fill="#F7F4EC"/>
+          </g>
+        </svg>
+        <span class="logo-text">Leafy Nook</span>
+      </a>
+
+      <!-- Mobile menu button (visible on small screens) -->
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <!-- Navigation links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#plants">Plants</a></li>
+        <li><a href="#care-tips">Care Tips</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+
+      <!-- Cart button with live item count -->
+      <button
+        type="button"
+        class="cart-btn"
+        id="cartToggle"
+        aria-label="Open shopping cart"
+        aria-controls="cartPanel"
+        aria-expanded="false"
+      >
+        <svg class="cart-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-label">Cart</span>
+        <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HERO BANNER -->
+    <section id="hero" class="hero">
+      <!-- Decorative corner vines (empty alt since decorative) -->
+      <img src="images/vine.png" alt="" class="hero-vine hero-vine-left" aria-hidden="true">
+      <img src="images/vine.png" alt="" class="hero-vine hero-vine-right" aria-hidden="true">
+
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Indoor Plants &amp; Ceramic Pots</p>
+          <h1>Bring Calm, Living<br><span class="hero-accent">Greenery Home</span></h1>
+          <p class="hero-text">
+            Thoughtfully grown indoor plants and timeless pots for sunny windows, cozy low-light corners, and pet-friendly homes.
+          </p>
+          <div class="hero-actions">
+            <a href="#plants" class="btn btn-primary">Shop Now</a>
+            <a href="#care-tips" class="btn btn-secondary">Care Guide</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <!-- Replace images/hero-plants.jpg with your own hero photo -->
+          <img
+            src="images/hero-plants.jpg"
+            alt="Collection of lush green indoor plants arranged on a wooden shelf near a bright window"
+            class="hero-image"
+            id="heroImage"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OFFER STRIP -->
+    <section class="offer-strip" aria-label="Special offer">
+      <div class="container offer-content">
+        <p>
+          <strong>Welcome Offer:</strong> Free ceramic saucer + shipping on orders above ₹1,499 — use code <span class="offer-code">LEAFY10</span> for 10% off your first plant.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. PLANTS SECTION -->
+    <section id="plants" class="section plants-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our Indoor Plants &amp; Pots</h2>
+          <p>Handpicked for Indian homes. Choose your perfect green companion now!</p>
+        </div>
+
+        <!-- Search and Category Filter Controls -->
+        <div class="catalog-controls">
+          <div class="filter-buttons" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter-btn active" data-category="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-category="Low-light" aria-pressed="false">Low-light</button>
+            <button type="button" class="filter-btn" data-category="Pet-safe" aria-pressed="false">Pet-safe</button>
+            <button type="button" class="filter-btn" data-category="Flowering" aria-pressed="false">Flowering</button>
+            <button type="button" class="filter-btn" data-category="Pots" aria-pressed="false">Pots</button>
+          </div>
+
+          <div class="search-box">
+            <label for="searchInput" class="sr-only">Search products by name</label>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search plants or pots..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <!-- Status message showing count of matching products -->
+        <p class="results-info" id="resultsInfo" aria-live="polite"></p>
+
+        <!-- Product Grid (filled automatically by script.js) -->
+        <div class="product-grid" id="productGrid"></div>
+
+        <!-- Empty Search/Filter Message -->
+        <div class="no-results" id="noResults" hidden>
+          <h3>No results found</h3>
+          <p>Try a different plant name or switch back to the “All” category.</p>
+          <button type="button" class="btn btn-primary" id="resetFiltersBtn">Show All Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PLANT CARE TIPS -->
+    <section id="care-tips" class="section soft-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Simple Plant Care Tips</h2>
+          <p>Four gentle habits to keep your indoor jungle thriving all year round.</p>
+        </div>
+
+        <div class="tips-layout">
+          <article class="tip-card">
+            <span class="tip-icon" aria-hidden="true">☀️</span>
+            <h3>Match the Light</h3>
+            <p>Check whether a corner gets bright indirect light or soft shade before choosing a plant. Most leafy tropicals love being near a sheer-curtained window.</p>
+          </article>
+
+          <article class="tip-card">
+            <span class="tip-icon" aria-hidden="true">💧</span>
+            <h3>Check Before Watering</h3>
+            <p>Press your finger two inches into the soil. If it feels dry, water slowly until a little drains from the bottom. Overwatering is the most common mistake.</p>
+          </article>
+
+          <article class="tip-card">
+            <span class="tip-icon" aria-hidden="true">🌬️</span>
+            <h3>Wipe the Leaves</h3>
+            <p>Dust blocks sunlight. Once every two weeks, gently wipe broad leaves with a soft damp cloth so your plant can breathe and look fresh.</p>
+          </article>
+
+          <article class="tip-card">
+            <span class="tip-icon" aria-hidden="true">🪴</span>
+            <h3>Give Roots Drainage</h3>
+            <p>Always pair plants with pots that have a drainage hole and a saucer. Healthy roots need airflow just as much as moisture.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER REVIEWS (clearly labeled as sample reviews) -->
+    <section id="reviews" class="section reviews-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>What Plant Parents Say</h2>
+          <p class="sample-notice">Note: The testimonials below are sample reviews created for preview purposes.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <article class="review-card">
+            <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="review-quote">“My Snake Plant arrived fresh and neatly packed. It looks calm and effortless on my study shelf.”</p>
+            <div class="review-meta">
+              <strong>Ananya S.</strong>
+              <span>Bengaluru · Karnataka</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-stars" aria-label="4 out of 5 stars">★★★★☆</p>
+            <p class="review-quote">“Finally a shop where I can find pet-safe plants easily! The Parlor Palm is thriving and safe around my cat.”</p>
+            <div class="review-meta">
+              <strong>Rohan M.</strong>
+              <span>Mumbai · Maharashtra</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="review-quote">“The speckled ceramic pot feels so sturdy and looks much pricier than it is. Delivery was smooth and plastic-free.”</p>
+            <div class="review-meta">
+              <strong>Meera B.</strong>
+              <span>Kolkata · West Bengal</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer id="footer" class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-brand">
+        <a href="#hero" class="logo footer-logo">
+          <svg class="logo-icon" viewBox="0 0 60 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Curly vine stem (light sage so it pops on dark green) -->
+            <path d="M32 62 C21 55, 16 42, 18 30 C20 18, 33 10, 44 13 C52 15, 53 24, 46 26 C41 27, 38 22, 42 19" stroke="#DCE5D4" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Primary leaves (soft cream-sage) -->
+            <path d="M29 17 C21 12, 20 5, 25 2 C31 5, 33 12, 29 17 Z" fill="#DCE5D4"/>
+            <path d="M18 32 C10 31, 4 27, 4 22 C10 21, 16 25, 18 32 Z" fill="#DCE5D4"/>
+            <path d="M19 49 C11 51, 5 49, 3 44 C9 41, 16 43, 19 49 Z" fill="#DCE5D4"/>
+            <!-- Secondary leaves (fresh sage green) -->
+            <path d="M19 33 C25 27, 31 27, 36 30 C32 36, 25 38, 19 33 Z" fill="#8FB387"/>
+            <path d="M21 50 C22 42, 27 37, 33 36 C33 43, 28 49, 21 50 Z" fill="#8FB387"/>
+            <!-- Warm terracotta blossom at the base -->
+            <g transform="translate(34, 63)">
+              <circle cx="0" cy="-4.2" r="2.8" fill="#E0855E"/>
+              <circle cx="4" cy="-1.3" r="2.8" fill="#E0855E"/>
+              <circle cx="2.5" cy="3.4" r="2.8" fill="#E0855E"/>
+              <circle cx="-2.5" cy="3.4" r="2.8" fill="#E0855E"/>
+              <circle cx="-4" cy="-1.3" r="2.8" fill="#E0855E"/>
+              <circle cx="0" cy="0" r="1.5" fill="#F7F4EC"/>
+            </g>
+          </svg>
+          <span class="logo-text">Leafy Nook</span>
+        </a>
+        <p>Calm, easy-care indoor plants and thoughtful planters delivered to your doorstep across India.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#plants">Shop Plants</a></li>
+          <li><a href="#care-tips">Plant Care Tips</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Say Hello</h3>
+        <p>Email: <a href="mailto:hello@leafynook.example">leafynook@mail.com</a></p>
+        <p>Instagram: @leafynook.shop</p>
+        <p>Mon – Sat, 9:00 AM – 6:00 PM IST</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Leafy Nook. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACKDROP OVERLAY (used behind cart drawer & quick view modal) -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- SLIDING CART SIDE PANEL -->
+  <aside
+    class="cart-panel"
+    id="cartPanel"
+    aria-label="Shopping cart"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items are inserted by script.js -->
+    </div>
+
+    <div class="cart-footer">
+      <!-- Discount / Promo code section -->
+      <div class="promo-section">
+        <label for="promoInput" class="sr-only">Discount code</label>
+        <div class="promo-row">
+          <input
+            type="text"
+            id="promoInput"
+            placeholder="Promo code (e.g. LEAFY10)"
+            autocomplete="off"
+          >
+          <button type="button" class="btn btn-secondary promo-apply-btn" id="applyPromoBtn">Apply</button>
+        </div>
+        <div class="promo-feedback" id="promoFeedback" hidden>
+          <span id="promoMessage"></span>
+          <button type="button" class="promo-remove-btn" id="removePromoBtn" hidden>Remove</button>
+        </div>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-summary-row cart-discount-row" id="discountRow" hidden>
+        <span id="discountLabel">Discount</span>
+        <span id="cartDiscount">-₹0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>GST (18%)</span>
+        <span id="cartGst">₹0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Delivery Fee</span>
+        <span id="cartDelivery">₹0</span>
+      </div>
+      <p class="delivery-hint" id="deliveryHint" hidden></p>
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <p class="cart-note">No payment is processed on this page.</p>
+      <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- QUICK VIEW POPUP MODAL -->
+  <div
+    class="modal"
+    id="quickViewModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-content">
+      <button type="button" class="icon-close-btn modal-close" id="closeModalBtn" aria-label="Close quick view">&times;</button>
+
+      <div class="modal-layout">
+        <div class="modal-image-wrap">
+          <img id="modalImage" src="" alt="" class="modal-image">
+        </div>
+
+        <div class="modal-details">
+          <div class="modal-tags" id="modalTags"></div>
+          <h2 id="modalTitle">Product Name</h2>
+          <p class="modal-price" id="modalPrice">₹0</p>
+          <p class="modal-description" id="modalDescription"></p>
+
+          <div class="modal-care">
+            <h3>Care Tips</h3>
+            <p><strong>Light:</strong> <span id="modalLight"></span></p>
+            <p><strong>Water:</strong> <span id="modalWater"></span></p>
+          </div>
+
+          <div class="modal-cart-control" id="modalCartControl"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Main JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
